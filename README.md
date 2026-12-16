@@ -33,3 +33,5 @@ npm run cms     # Bark at http://localhost:5173, editing content/ directly, no s
 ```
 
 Not using a button? Create the site on Netlify or Vercel from your copy of this repository; the build settings are already in `netlify.toml` and `vercel.json`. [Deploying](https://github.com/barkhalla/bark-cms/blob/main/docs/deploying.md) has the details.
+
+The same site also comes in [Astro](https://github.com/barkhalla/bark-starter-astro) and [SvelteKit](https://github.com/barkhalla/bark-starter-sveltekit).
