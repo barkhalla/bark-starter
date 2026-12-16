@@ -1,0 +1,60 @@
+# What Bark edits, and how its forms look. Change it here or in Bark → Settings.
+site:
+  live_reload: true
+
+media:
+  folder: public/media
+  url: /media
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: posts
+    sort: { field: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: author, label: Author, type: reference, collection: authors }
+      - { name: cover, label: Picture, type: image, preview: true }
+      - { name: summary, label: Summary, type: text, hint: One or two sentences for the list of posts }
+      - { name: draft, label: Draft, type: boolean, badge: true, hint: Drafts stay off the site }
+      - { name: body, label: Text, type: markdown }
+
+  - name: authors
+    label: Authors
+    label_singular: Author
+    folder: authors
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: bio, label: About, type: text }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: pages/home.yml
+        fields:
+          - { name: title, label: Site name, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }
+          - name: sections
+            label: Sections
+            type: list
+            types:
+              - name: text
+                label: Text
+                look: text-media
+                summary: "{{fields.heading}}"
+                fields:
+                  - { name: hidden, label: Hidden, type: boolean }
+                  - { name: heading, label: Heading, type: string }
+                  - { name: text, label: Text, type: markdown }
+                  - { name: image, label: Picture, type: image }
+              - name: posts
+                label: Latest posts
+                look: list
+                fields:
+                  - { name: hidden, label: Hidden, type: boolean }
+                  - { name: heading, label: Heading, type: string, default: Latest posts }
+                  - { name: count, label: How many, type: number, min: 1, max: 12, step: 1, default: 3 }

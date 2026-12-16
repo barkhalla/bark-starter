@@ -1,0 +1,11 @@
+title: My new site
+intro: A small site whose words live in its Git repository. Open /admin to change this line.
+sections:
+  - type: text
+    heading: Edit it in your browser
+    text: |-
+      Everything on this page comes from files in the `content` folder of the repository. Bark, at **/admin**, gives them forms: change this text, press Save, and Bark commits the change. The host sees the commit and builds the site again.
+    image: /media/welcome.webp
+  - type: posts
+    heading: Latest posts
+    count: 3
