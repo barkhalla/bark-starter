@@ -13,7 +13,7 @@
 		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
-		"bark-cms": "github:barkhalla/bark-cms#v0.5.2"
+		"bark-cms": "github:barkhalla/bark-cms#v0.5.3"
 	},
 	"engines": {
 		"node": ">=22"
